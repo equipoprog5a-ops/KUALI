@@ -114,6 +114,61 @@
     body.dark .welcome-banner{background:linear-gradient(115deg,#0B1F3A 0%,#1E40AF 100%)}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+  
+    /* KUALI mobile navigation: moved from the bottom edge to the strip below the header.
+       Keeps all five existing destinations and avoids overlap with browser/hosting badges. */
+    @media (max-width: 680px) {
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: sticky;
+        top: 64px;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        z-index: 39;
+        width: 100%;
+        gap: 4px;
+        padding: 6px 7px 8px;
+        border-top: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0 0 14px 14px;
+        background: rgba(255,255,255,.98);
+        box-shadow: 0 7px 18px rgba(11,31,58,.08);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .mobile-nav button {
+        min-width: 0;
+        min-height: 50px;
+        padding: 4px 1px;
+        gap: 3px;
+        border-radius: 11px;
+        white-space: nowrap;
+      }
+      .mobile-nav button span[data-icon] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+      .mobile-nav button span[data-icon] svg {
+        width: 18px;
+        height: 18px;
+      }
+      .mobile-nav button span:last-child {
+        font-size: clamp(8px, 2.45vw, 10px);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+      .workspace { padding-bottom: 32px; }
+      .toast-wrap { bottom: 16px; }
+      body.dark .mobile-nav {
+        background: rgba(23,38,66,.98);
+        border-bottom-color: var(--line);
+        box-shadow: 0 7px 18px rgba(0,0,0,.22);
+      }
+    }
   </style>
 </head>
 <body>
@@ -129,6 +184,13 @@
       <button class="user-pill" id="accountBtn" type="button"><span class="avatar" id="topAvatar">VI</span><span><strong id="topUserName">Visitante</strong><small id="topUserRole">Modo de prueba</small></span><span data-icon="chevron-down" style="color:#91a0b7"></span></button>
     </div>
   </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+    <button class="active" data-view="home"><span data-icon="grid"></span><span>Inicio</span></button>
+    <button data-view="services"><span data-icon="wrench"></span><span>Servicios</span></button>
+    <button data-view="requests"><span data-icon="clipboard"></span><span>Solicitudes</span></button>
+    <button data-view="community"><span data-icon="users"></span><span>Comunidad</span></button>
+    <button data-view="more"><span data-icon="menu"></span><span>Más</span></button>
+  </nav>
   <div class="app-body">
     <aside class="sidebar" aria-label="Navegación principal">
       <div class="side-label">Menú principal</div>
@@ -154,13 +216,6 @@
     </aside>
     <main class="workspace" id="mainContent" tabindex="-1" aria-live="polite"></main>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
-    <button class="active" data-view="home"><span data-icon="grid"></span><span>Inicio</span></button>
-    <button data-view="services"><span data-icon="wrench"></span><span>Servicios</span></button>
-    <button data-view="requests"><span data-icon="clipboard"></span><span>Solicitudes</span></button>
-    <button data-view="community"><span data-icon="users"></span><span>Comunidad</span></button>
-    <button data-view="more"><span data-icon="menu"></span><span>Más</span></button>
-  </nav>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header class="modal-head"><div><h2 id="modalTitle">KUALI</h2><p id="modalSubtitle"></p></div><button class="modal-close" id="modalClose" type="button" aria-label="Cerrar"><span data-icon="x"></span></button></header><div class="modal-body" id="modalBody"></div></section></div>
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
